@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodexRunReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "summary",
+    "files_changed",
+    "commands_run",
+    "limitations_or_unimplemented",
+    "skipped_checks"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "blocked", "refused"]
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise plain-language summary of what was implemented or verified."
+    },
+    "files_changed": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Repo-relative paths created, modified, or deleted."
+    },
+    "commands_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "passed", "note"],
+        "properties": {
+          "command": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "limitations_or_unimplemented": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Every unimplemented requirement, safety/policy omission, fallback compromise, or caveat. Must be [] if fully complete."
+    },
+    "skipped_checks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Checks skipped due to sandbox/host prerequisites (e.g. Docker stopped, EPERM localhost). Must be [] if none skipped."
+    }
+  }
+}
